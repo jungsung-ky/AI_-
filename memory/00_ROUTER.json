@@ -1,0 +1,29 @@
+{
+  "version": "2.0",
+  "storage_root": "C:\\AI_OS\\memory",
+  "ssd_device": "WD_BLACK SN850X 2000GB NVMe",
+  "embedding_model": "bge-m3:latest",
+  "distill_model": "qwen3.5:9b",
+  "domains": {
+    "01_forensic_phone": {
+      "title": "스마트폰·통신사·eSIM 포렌식",
+      "description": "아이폰 Air/17e/13mini, 갤럭시 S23FE, LG U+/KT/티플러스 eSIM, sysdiagnose, 봉인 증거 및 사건기록",
+      "keywords": ["아이폰", "Air", "17e", "S23", "갤럭시", "eSIM", "이심", "부트스트랩", "LG U+", "티플러스", "해킹", "포렌식", "sysdiagnose", "인증", "PASS", "현황"]
+    },
+    "02_health_medical": {
+      "title": "건강·질환·병원 의무기록",
+      "description": "질환 기록, 진료 내역, 서울아산병원 등 의무기록 사본 발급 및 관련 프로그램 설정",
+      "keywords": ["건강", "병원", "아산병원", "의무기록", "사본", "진료", "칸디다", "질환", "약", "검사", "kicacerti", "REPORTX"]
+    },
+    "03_pc_system_game": {
+      "title": "PC 시스템·보안·계정·게임 환경",
+      "description": "데스크탑 계정(dayily/jsksniper/game), Windows Defender 보안·캡처 설정, Steam/EA/솔로 게임 설치 및 세이브 경로",
+      "keywords": ["게임", "스팀", "Steam", "EA", "FC 27", "스파이더맨", "라스트 오브 어스", "데스스트랜딩", "엘든링", "모탈컴뱃", "오공", "세이브", "저장", "캡처", "스크린샷", "Defender", "제어된 폴더", "계정", "dayily", "jsksniper"]
+    },
+    "04_ai_automation": {
+      "title": "로컬 AI 개인비서·다중 에이전트 협업",
+      "description": "AI_OS, Antigravity, Claude, Gemini, Aside 연동, 토큰 절감 기억 아키텍처 및 자동화 스크립트",
+      "keywords": ["로컬 AI", "Ollama", "토큰", "기억", "장부", "Antigravity", "Claude", "클로드", "Gemini", "Aside", "중계", "에이전트", "자동화", "AI_OS", "AI_HQ"]
+    }
+  }
+}

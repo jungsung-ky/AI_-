@@ -1,0 +1,10 @@
+{
+  "ollama_url": "http://127.0.0.1:11434/api/generate",
+  "roles": {
+    "hq":      {"title": "부사장",     "model": "qwen3.8:27b-q4_K_M"},
+    "analyst": {"title": "임원",       "model": "gemma4:26b-a4b-it-qat"},
+    "critic":  {"title": "부장",       "model": "qwen3.5:9b"},
+    "quick":   {"title": "사원",       "model": "qwen3.5:9b"},
+    "extract": {"title": "노동 담당",  "model": "gemma4:12b-it-q4_K_M"}
+  }
+}
