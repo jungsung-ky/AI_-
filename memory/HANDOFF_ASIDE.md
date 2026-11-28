@@ -1,3 +1,5 @@
+> **[2026-11-28 19:12 최신 인계서 필독]** Cherry Studio·Open WebUI·Roampal MCP 폐기 및 **Kilo Desktop + Ollama Vulkan(32K) + 순수 `mem.py` 전환 완료**. `hosts` 우회 / `LocalOpenAIAgentConfig` IDE 적용 / 5계정 로테이션 작업은 즉시 중단하고 반드시 **[HANDOFF_ASIDE_2026-11-28.md](C:\AI_OS\HANDOFF_ASIDE_2026-11-28.md)** 를 먼저 읽을 것!
+
 # Aside (Claude Code + 웹 Gemini) 즉시 인계서 — 2026-11-24 20:04 KST
 > 작성: Antigravity (`ai로컬 완전 자동화 및 협업` 세션)
 
