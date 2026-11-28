@@ -1,5 +1,5 @@
 # [04_ai_automation] 로컬 AI 개인비서·다중 에이전트 협업 — 핵심 기억 카드 (≤40줄)
-> 자동 갱신: 2026-11-28 17:14:42 | 설명: AI_OS, Antigravity, Claude, Gemini, Aside 연동, 토큰 절감 기억 아키텍처 및 자동화 스크립트
+> 자동 갱신: 2026-11-28 18:17:30 | 설명: AI_OS, Antigravity, Claude, Gemini, Aside 연동, 토큰 절감 기억 아키텍처 및 자동화 스크립트
 
 ## 1. 절대 지시·금지 원문 (요약 없음)
 - `[D3]` (2026-11-28) "니가 묻지말고 자동으로 여기 채팅내용 기억하면서 넘겨. 새 채팅창 전환까지 자동으로"
@@ -14,6 +14,10 @@
 - `[C1]` **AI 기억 저장소 및 역할 분업 아키텍처**: WD_BLACK SN850X 2TB SSD의 C:\AI_OS\memory\domains 아래 주제별 독립 shard.db + card.md로 물리 분리하고 MCP 서버 없이 직독·bge-m3 검색 사용. 웹 자동화는 Aside, 로컬/포렌식 실행은 Antigravity, 심층 반론은 Claude로 분담 [확인됨/사실] | 근거: C:\AI_OS\memory\00_ROUTER.json 및 mem.py
 
 ## 3. 검증된 해결책·PC 상태 사전 (중복 조사 금지)
+- `[F7]` **긴 채팅 누적 및 중복 재조사로 인한 토큰 낭비와 Kilo 모델 컨텍스트 길이 초과 오류** → 원인: 대화 턴 수 증가에 따른 컨텍스트 윈도우 과부하 및 불필요한 반복 작업 발생 → 해결: 대화 길이 제한 (15~20턴) 자동 핸드오프 도입 및 중복 재조사 차단 기능 적용
+- `[F6]` **미사 녹음 전사 작업 시 특정 구간 누락 발생** → 원인: beam_size=1 설정으로 인한 청크 분할 방식의 한계 → 해결: beam_size=1 테스트 완료 후 전체 누락 없는 전사 실행 및 문제 구간 처리
+- `[F5]` **Cherry Studio 대신 kilo 사용 요청 및 Cherry Studio 실행 오류 해결** → 원인: 사용자 선호도 변경에 따른 도구 전환 필요 및 Cherry Studio.exe 누락 문제 발생 → 해결: Cherry Studio 재설치 완료 후 현재 구성 유지, kilo 전환 시점 대기
+- `[F4]` **파일 업로드 및 요약 제공 완료, 작업 계획 문서화 완료** → 원인: 로컬 AI 개인비서 환경에서의 작업 흐름 정리 및 상태 업데이트 필요 → 해결: 작업 준비 완료 및 향후 계획 문서를 자동화 스크립트나 기억 아키텍처에 저장
 - `[F3]` **V3.0 AI_OS 스택 확정 및 긴 채팅창 자동 전환** → 원인: Cherry Studio/Open WebUI 폐기, Kilo Desktop(ChatGPT+qwen3.5:9b) 메인 및 VS Code Claude Code(jetaimejsk@proton.me) 연동 완료 → 해결: 핵심 내용을 mem.py에 저장 후 AG_Control로 Antigravity + New Conversation 클릭 및 mem.py ask 자동 인계
 - `[F2]` **PowerShell에서 aside guide가 출력 없이 종료됨** → 원인: Get-Command aside -All 확인 결과 데스크톱 GUI Aside.exe가 CLI보다 PATH에서 먼저 선택됨 → 해결: Aside CLI의 전체 경로를 사용해 guide 및 repl 실행
 - `[F1]` **로컬 AI 에이전트(sync_agent, bridge, aios, ollama) 및 앱 백그라운드 상주로 인한 메모리 점유** → 원인: while True 무한 루프 상주 및 Ollama 기본 5분 모델 상주, 스토어/브라우저 백그라운드 실행 허용 → 해결: ollama_ondemand.py 도입(작업 시에만 기동 후 keep_alive=0 언로드 및 ollama.exe 즉시 종료), sync_agent/aios 1회 실행 후 즉시 종료, bridge.py 로그온 트리거 제거 및 15초 유휴 시 자동 종료, 브라우저/스토어 앱 백그라운드 상주 비활성화

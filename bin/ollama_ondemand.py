@@ -101,8 +101,37 @@ def unload_all_models():
         pass
 
 
+def is_kilo_running() -> bool:
+    """Kilo Desktop이 현재 실행 중인지 확인한다."""
+    try:
+        creationflags = getattr(subprocess, "CREATE_NO_WINDOW", 0x08000000)
+        res = subprocess.run(
+            ["tasklist", "/FI", "IMAGENAME eq kilo-desktop.exe", "/NH"],
+            capture_output=True,
+            text=True,
+            creationflags=creationflags,
+            timeout=3,
+        )
+        return "kilo-desktop.exe" in (res.stdout or "").lower()
+    except Exception:
+        return False
+
+
 def shutdown_ollama_after_task():
-    """내가 임시로 띄웠던 경우에만 정리. 상시 허브(Ollama/OpenWebUI/Cherry)가 쓰는 서버는 절대 kill하지 않음."""
+    """내가 임시로 띄웠던 경우에만 정리. Kilo Desktop이 실행 중이면 유지하고, 아니면 즉시 종료(D4 준수)."""
     if not _STATE["used"] or not _STATE.get("started_by_me"):
         return
     unload_all_models()
+    if not is_kilo_running():
+        try:
+            creationflags = getattr(subprocess, "CREATE_NO_WINDOW", 0x08000000)
+            subprocess.run(
+                ["taskkill", "/F", "/IM", "ollama.exe", "/T"],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                creationflags=creationflags,
+                timeout=5,
+            )
+        except Exception:
+            pass
+    _STATE["started_by_me"] = False
