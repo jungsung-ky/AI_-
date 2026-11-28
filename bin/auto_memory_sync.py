@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
+r"""
 AI_OS <-> Roampal 0-Token Auto Memory Sync (C:\AI_OS\bin\auto_memory_sync.py)
 1. C:\AI_OS\memory\domains\*\shard.db의 전체 확정 결론·지시·해결사전을
    하나의 스냅샷(ROAMPAL_ALL_DOMAINS_SNAPSHOT.md)으로 내보내고 변경 시 Roampal에 자동 적재.
